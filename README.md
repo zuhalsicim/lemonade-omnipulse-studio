@@ -1,7 +1,9 @@
 # ⚡ Lemonade OmniPulse Studio
 
 > **Built for the AMD Lemonade Developer Challenge** — The first local-first open-source **Omni-Model Workbench, 8-Slot Parallel Agent Arena, `x_lemonade_context` KV-Cache Telemetry Lab, Multimodal 3D/Video/Audio Forge & Native MCP Gateway Explorer** engineered specifically for **AMD Lemonade Server `v2026.52.0+`**.  
-> **Live Interactive Web Preview**: https://lemonade-omnipulse.sicimzuhal.workers.dev *(connects live when running Lemonade locally on `:13305`)*
+> **Live Interactive Web Preview**: https://lemonade-omnipulse.sicimzuhal.workers.dev *(connects live when running Lemonade locally on `:13305`)*  
+> **Published DEV.to Technical Deep-Dive**: https://dev.to/zuhalsicim/unlocking-amd-lemonade-v2026520-427-toks-8-slot-parallel-arena-987-kv-cache-reuse-on-radeon-1b2f  
+> **Live RX 6950 XT Demo Video (`v1.0.0` Release)**: https://github.com/zuhalsicim/lemonade-omnipulse-studio/releases/tag/v1.0.0
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-red.svg)](LICENSE)
 [![Lemonade Server](https://img.shields.io/badge/AMD%20Lemonade-v2026.52.0-ED1C24.svg)](https://lemonade-server.ai)
