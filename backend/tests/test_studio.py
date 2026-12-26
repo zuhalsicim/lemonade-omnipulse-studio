@@ -129,7 +129,7 @@ def test_forge_3d_mcp_and_router_endpoints() -> None:
 
     rval = client.post(
         "/api/router/validate",
-        json={"config": {"routes": [{"model": "Qwen3-0.6B-GGUF", "keywords_any": ["fast"]}]}},
+        json={"config": {"routes": [{"model": "Qwen3-0.6B-GGUF", "keywords_any": ["fast"]}]}, "demo_mode": True},
     )
     assert rval.status_code == 200
     assert rval.json()["body"]["valid"] is True

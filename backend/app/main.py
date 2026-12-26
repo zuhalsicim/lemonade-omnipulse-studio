@@ -334,7 +334,7 @@ async def api_router_validate(
     req: RouterValidateRequest,
     lemonade_url: str | None = Query(default=None),
 ) -> dict[str, Any]:
-    return await _client(lemonade_url).validate_router(req.config)
+    return await _client(lemonade_url).validate_router(req.config, demo_mode=req.demo_mode)
 
 
 # Serve built Vite frontend if present

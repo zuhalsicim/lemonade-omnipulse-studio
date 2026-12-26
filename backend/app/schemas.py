@@ -241,3 +241,4 @@ class McpCallRequest(BaseModel):
 
 class RouterValidateRequest(BaseModel):
     config: dict[str, Any]
+    demo_mode: bool = False

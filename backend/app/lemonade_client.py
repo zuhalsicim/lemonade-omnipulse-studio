@@ -574,21 +574,27 @@ class LemonadeClient:
                 }
             return {"_mode": "replay", "error": f"Lemonade MCP unreachable ({exc})"}
 
-    async def validate_router(self, config: dict[str, Any]) -> dict[str, Any]:
-        try:
-            async with httpx.AsyncClient(timeout=10.0) as client:
-                r = await client.post(f"{self.base_url}/v1/routing/validate", headers=self._headers(), json=config)
-                return {"_mode": "live", "status_code": r.status_code, "body": r.json()}
-        except Exception:
-            # Local schema sanity check when offline
-            routes = config.get("routes")
-            valid = isinstance(routes, list) and len(routes) > 0 and all("model" in item for item in routes if isinstance(item, dict))
-            return {
-                "_mode": "replay",
-                "status_code": 200 if valid else 400,
-                "body": {
-                    "valid": valid,
-                    "route_count": len(routes) if isinstance(routes, list) else 0,
-                    "note": "Validated locally in replay mode. Start Lemonade v2026.52.0 for full /v1/routing/validate evaluation.",
-                },
-            }
+    async def validate_router(self, config: dict[str, Any], demo_mode: bool = False) -> dict[str, Any]:
+        if not demo_mode:
+            try:
+                payload = config if "policy" in config else {"policy": config}
+                async with httpx.AsyncClient(timeout=10.0) as client:
+                    r = await client.post(f"{self.base_url}/v1/routing/validate", headers=self._headers(), json=payload)
+                    body = r.json()
+                    if isinstance(body, dict) and "valid" not in body:
+                        body = {"valid": r.status_code == 200, **body}
+                    return {"_mode": "live", "status_code": r.status_code, "body": body}
+            except Exception:
+                pass
+        # Local schema sanity check when offline or in replay demo_mode
+        routes = config.get("routes")
+        valid = isinstance(routes, list) and len(routes) > 0 and all("model" in item for item in routes if isinstance(item, dict))
+        return {
+            "_mode": "replay",
+            "status_code": 200 if valid else 400,
+            "body": {
+                "valid": valid,
+                "route_count": len(routes) if isinstance(routes, list) else 0,
+                "note": "Validated locally in replay mode. Start Lemonade v2026.52.0 for full /v1/routing/validate evaluation.",
+            },
+        }
