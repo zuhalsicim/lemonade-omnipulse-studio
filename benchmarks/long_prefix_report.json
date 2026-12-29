@@ -1,0 +1,2913 @@
+{
+  "mode": "live",
+  "timestamp_utc": "2026-12-29 10:10:25 UTC",
+  "lemonade_version": "2026.52.0",
+  "model": "Qwen3-0.6B-GGUF",
+  "parallel_requests_configured": 8,
+  "parallel_verified": true,
+  "hardware_summary": {
+    "OS Version": "Windows 11 Enterprise 6.3 (Build 26300)",
+    "Physical Memory": "32.00 GB",
+    "Processor": "AMD Ryzen 5 7600X 6-Core Processor (6 cores, 12 logical processors)",
+    "cloud": {
+      "providers": []
+    },
+    "devices": {
+      "amd_gpu": [
+        {
+          "available": true,
+          "family": "",
+          "integrated": true,
+          "name": "AMD Radeon(TM) Graphics",
+          "pci_bus_id": "0000:11:00.0",
+          "virtual_mem_gb": 15.542434692382812,
+          "vram_gb": 0.47437286376953125
+        },
+        {
+          "available": true,
+          "driver_version": "32.0.21045.35002",
+          "family": "gfx103X",
+          "hip_index": 0,
+          "integrated": false,
+          "name": "AMD Radeon RX 6950 XT",
+          "pci_bus_id": "0000:03:00.0",
+          "vram_gb": 15.954315185546875
+        }
+      ],
+      "amd_npu": {
+        "available": false,
+        "error": "No XDNA NPU hardware detected",
+        "family": "",
+        "name": "AMD Ryzen 5 7600X 6-Core Processor",
+        "utilization": 0.0
+      },
+      "cpu": {
+        "available": true,
+        "cores": 6,
+        "family": "x86_64",
+        "name": "AMD Ryzen 5 7600X 6-Core Processor",
+        "threads": 12
+      },
+      "nvidia_gpu": [
+        {
+          "available": false,
+          "error": "No NVIDIA discrete GPU found",
+          "name": ""
+        }
+      ]
+    },
+    "model_storage": {
+      "free_bytes": 373777784832,
+      "path": "C:\\Users\\7600X PC\\.cache\\huggingface\\hub",
+      "total_bytes": 1023072530432,
+      "used_bytes": 649294745600
+    },
+    "no_fetch_executables": false,
+    "recipes": {
+      "acestep": {
+        "backends": {
+          "cuda": {
+            "action": "",
+            "author": "ServeurpersoCom (acestep.cpp)",
+            "description": "ACE-Step 1.5 music generation in C++/GGML, on NVIDIA GPUs.",
+            "devices": [],
+            "download_filename": "acestep-cuda-windows-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Unsupported GPU",
+            "project_url": "https://github.com/ServeurpersoCom/acestep.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/acestep.cpp/releases/tag/v0.1.2",
+            "state": "unsupported",
+            "tier": "experimental",
+            "version": "v0.1.2"
+          },
+          "rocm": {
+            "action": "lemonade backends install acestep:rocm",
+            "author": "ServeurpersoCom (acestep.cpp)",
+            "description": "ACE-Step 1.5 music generation in C++/GGML, specialized for AMD GPUs.",
+            "devices": [
+              "amd_gpu"
+            ],
+            "download_filename": "acestep-rocm-windows-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/ServeurpersoCom/acestep.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/acestep.cpp/releases/tag/v0.1.2",
+            "state": "installable",
+            "tier": "experimental",
+            "version": "v0.1.2"
+          },
+          "vulkan": {
+            "action": "lemonade backends install acestep:vulkan",
+            "author": "ServeurpersoCom (acestep.cpp)",
+            "description": "ACE-Step 1.5 music generation in C++/GGML, on Vulkan-capable GPUs.",
+            "devices": [
+              "amd_gpu",
+              "cpu"
+            ],
+            "download_filename": "acestep-vulkan-windows-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/ServeurpersoCom/acestep.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/acestep.cpp/releases/tag/v0.1.2",
+            "state": "installable",
+            "tier": "experimental",
+            "version": "v0.1.2"
+          }
+        },
+        "default_backend": "vulkan",
+        "display_name": "ACE-Step",
+        "experimental": true,
+        "modality": "Audio generation",
+        "optional_checkpoints": [
+          "lm",
+          "text_encoder",
+          "vae"
+        ],
+        "options": [
+          {
+            "cli_flag": "--acestep-device",
+            "default": "",
+            "group": "Audio Generation Options",
+            "help": "GPU to use: ROCm0, CUDA1, ... or a GPU's uuid or pci_bus_id from system-info; auto selects automatically",
+            "name": "acestep_device",
+            "type_name": "DEVICES",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--acestep",
+            "default": "",
+            "group": "Audio Generation Options",
+            "help": "ACE-Step backend to use",
+            "name": "acestep_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          }
+        ],
+        "order": 18,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "cuda",
+            "device_summary": "NVIDIA GPUs",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "vulkan",
+            "device_summary": "Vulkan-capable GPUs",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": []
+              },
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              },
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "rocm",
+            "device_summary": "Supported AMD ROCm iGPU/dGPU families (ROCm via TheRock)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx103X",
+                  "gfx110X",
+                  "gfx1150",
+                  "gfx1151",
+                  "gfx1152",
+                  "gfx120X"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "audio-generation"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "ACE-Step"
+      },
+      "flm": {
+        "backends": {
+          "npu": {
+            "action": "",
+            "author": "FastFlowLM (now AMD ROCm)",
+            "description": "NPU-native runtime for LLMs, speech and embeddings, with kernels built for Ryzen AI NPUs.",
+            "devices": [],
+            "download_filename": "fastflowlm_1.0.16_windows_amd64.zip",
+            "format": "native",
+            "license": "MIT (CLI) and FastFlowLM NPU Binary License (kernels; free, including commercial use)",
+            "message": "Requires AMD XDNA 2 AMD NPU",
+            "project_url": "https://github.com/ROCm/FastFlowLM",
+            "publisher": "AMD ROCm",
+            "release_url": "https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.16",
+            "state": "unsupported",
+            "tier": "core",
+            "version": "v1.0.16"
+          }
+        },
+        "display_name": "FastFlowLM NPU",
+        "experimental": false,
+        "modality": "Text generation",
+        "optional_checkpoints": [],
+        "options": [
+          {
+            "cli_flag": "--flm-args",
+            "default": "",
+            "group": "FastFlowLM Options",
+            "help": "Safe flm serve tuning args: --pmode, --prefill-chunk-len, --img-pre-resize, --socket, --q-len, --preemption",
+            "name": "flm_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          }
+        ],
+        "order": 8,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": false,
+        "slot_policy": "coexist_by_type",
+        "support": [
+          {
+            "backend": "npu",
+            "device_summary": "XDNA2 NPU",
+            "devices": [
+              {
+                "device": "amd_npu",
+                "families": [
+                  "XDNA2"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          }
+        ],
+        "supported_modes": [
+          "chat",
+          "embeddings",
+          "transcription",
+          "classification"
+        ],
+        "uses_ctx_size": true,
+        "web_display_name": "FastFlowLM NPU"
+      },
+      "gufo": {
+        "backends": {
+          "rocm": {
+            "action": "",
+            "author": "Gufo (gufo-org)",
+            "description": "Open-source engine with model-specific Strix Halo kernels, for a handful of top models.",
+            "devices": [],
+            "download_filename": "gufo-v0.40.0-windows-x86_64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Unsupported GPU: gfx103X",
+            "project_url": "https://github.com/gufo-org/gufo",
+            "publisher": "Gufo (gufo-org)",
+            "release_url": "https://github.com/gufo-org/gufo/releases/tag/v0.40.0",
+            "state": "unsupported",
+            "tier": "guest",
+            "version": "v0.40.0"
+          }
+        },
+        "display_name": "Gufo",
+        "experimental": false,
+        "modality": "Text generation",
+        "optional_checkpoints": [
+          "mmproj",
+          "draft"
+        ],
+        "options": [
+          {
+            "cli_flag": "--gufo-args",
+            "default": "",
+            "group": "Gufo Options",
+            "help": "Custom arguments to pass to gufo serve llm",
+            "name": "gufo_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--parallel-requests",
+            "default": 0,
+            "group": "Gufo Options",
+            "help": "Chat requests that run at the same time in total, each with the full context size (1-8; 0 = backend default, usually one); reload required",
+            "name": "parallel_requests",
+            "type_name": "SIZE",
+            "user_configurable": true
+          }
+        ],
+        "order": 15,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": false,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "rocm",
+            "device_summary": "AMD Strix Halo",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx1151"
+                ]
+              }
+            ],
+            "format": "container",
+            "os": [
+              "linux"
+            ],
+            "tier": "guest"
+          },
+          {
+            "backend": "rocm",
+            "device_summary": "AMD Strix Halo",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx1151"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "windows"
+            ],
+            "tier": "guest"
+          }
+        ],
+        "supported_modes": [
+          "chat"
+        ],
+        "uses_ctx_size": true,
+        "web_display_name": "Gufo"
+      },
+      "kokoro": {
+        "backends": {
+          "cpu": {
+            "action": "lemonade backends install kokoro:cpu",
+            "author": "lucasjinreal (Kokoros)",
+            "description": "Kokoros, a Rust runtime for the Kokoro text-to-speech model, on the CPU.",
+            "devices": [
+              "cpu"
+            ],
+            "download_filename": "kokoros-windows-x86_64.tar.gz",
+            "format": "native",
+            "license": "Apache-2.0",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/lucasjinreal/Kokoros",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/Kokoros/releases/tag/b21",
+            "state": "installable",
+            "tier": "core",
+            "version": "b21"
+          },
+          "metal": {
+            "action": "",
+            "author": "lucasjinreal (Kokoros)",
+            "can_uninstall": true,
+            "description": "Kokoros, a Rust runtime for the Kokoro text-to-speech model, on Apple Silicon.",
+            "devices": [],
+            "format": "native",
+            "license": "Apache-2.0",
+            "message": "Requires macOS",
+            "project_url": "https://github.com/lucasjinreal/Kokoros",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/Kokoros/releases/tag/b21",
+            "state": "unsupported",
+            "tier": "core",
+            "version": "b21"
+          }
+        },
+        "default_backend": "cpu",
+        "display_name": "Kokoro",
+        "experimental": false,
+        "modality": "Text-to-speech",
+        "optional_checkpoints": [],
+        "options": [],
+        "order": 6,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": false,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "metal",
+            "device_summary": "Apple Silicon GPU",
+            "devices": [
+              {
+                "device": "metal",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "macos"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "cpu",
+            "device_summary": "x86_64 CPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          }
+        ],
+        "supported_modes": [
+          "tts"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "Kokoro"
+      },
+      "llamacpp": {
+        "backends": {
+          "cpu": {
+            "action": "lemonade backends install llamacpp:cpu",
+            "author": "ggml-org",
+            "description": "Uses only the CPU for inference.",
+            "devices": [
+              "cpu"
+            ],
+            "download_filename": "llama-b13171-bin-win-cpu-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/ggml-org/llama.cpp",
+            "publisher": "ggml-org",
+            "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+            "state": "installable",
+            "tier": "core",
+            "version": "b13171"
+          },
+          "cuda": {
+            "action": "",
+            "author": "ggml-org",
+            "description": "llama.cpp built for each NVIDIA compute capability, with the CUDA runtime bundled.",
+            "devices": [],
+            "format": "native",
+            "license": "MIT",
+            "message": "Unsupported GPU",
+            "project_url": "https://github.com/ggml-org/llama.cpp",
+            "publisher": "lemonade-sdk",
+            "state": "unsupported",
+            "tier": "core"
+          },
+          "metal": {
+            "action": "",
+            "author": "ggml-org",
+            "can_uninstall": true,
+            "description": "Upstream llama.cpp accelerated by Metal on Apple Silicon GPUs.",
+            "devices": [],
+            "format": "native",
+            "license": "MIT",
+            "message": "Requires macOS",
+            "project_url": "https://github.com/ggml-org/llama.cpp",
+            "publisher": "ggml-org",
+            "state": "unsupported",
+            "tier": "core"
+          },
+          "rocm": {
+            "action": "lemonade backends install llamacpp:rocm",
+            "author": "ggml-org",
+            "description": "GPU runtime specialized for AMD GPUs, built against ROCm from TheRock.",
+            "devices": [
+              "amd_gpu"
+            ],
+            "download_filename": "llama-b12973-bin-win-rocm-10.2-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/ggml-org/llama.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b12973",
+            "state": "installable",
+            "tier": "core",
+            "version": "b12973"
+          },
+          "system": {
+            "action": "",
+            "author": "ggml-org",
+            "can_uninstall": true,
+            "description": "The llama-server already installed on this Linux system, from a distribution package or your own build.",
+            "devices": [],
+            "format": "native",
+            "license": "MIT",
+            "message": "Requires Linux",
+            "project_url": "https://github.com/ggml-org/llama.cpp",
+            "publisher": "Your system",
+            "state": "unsupported",
+            "tier": "core"
+          },
+          "vulkan": {
+            "action": "",
+            "author": "ggml-org",
+            "description": "Cross-platform GPU runtime that runs on most AMD, NVIDIA, Intel and ARM GPUs.",
+            "devices": [
+              "amd_gpu",
+              "cpu"
+            ],
+            "download_filename": "llama-b13171-bin-win-vulkan-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "",
+            "project_url": "https://github.com/ggml-org/llama.cpp",
+            "publisher": "ggml-org",
+            "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+            "state": "installed",
+            "tier": "core",
+            "version": "b13171"
+          }
+        },
+        "default_backend": "vulkan",
+        "display_name": "Llama.cpp GPU",
+        "experimental": false,
+        "modality": "Text generation",
+        "optional_checkpoints": [
+          "mmproj",
+          "draft",
+          "lora",
+          "rulehead"
+        ],
+        "options": [
+          {
+            "cli_flag": "--llamacpp",
+            "default": "",
+            "group": "Llama.cpp Backend Options",
+            "help": "LlamaCpp backend to use",
+            "name": "llamacpp_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--llamacpp-device",
+            "default": "",
+            "group": "Llama.cpp Backend Options",
+            "help": "Comma-separated list of accelerator devices to use (e.g. Vulkan0)",
+            "name": "llamacpp_device",
+            "type_name": "DEVICES",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--llamacpp-args",
+            "default": "",
+            "group": "Llama.cpp Backend Options",
+            "help": "Custom arguments to pass to llama-server",
+            "name": "llamacpp_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--parallel-requests",
+            "default": 0,
+            "group": "Llama.cpp Backend Options",
+            "help": "Chat requests that run at the same time in total, each with the full context size (1-8; 0 = backend default, usually one); reload required",
+            "name": "parallel_requests",
+            "type_name": "SIZE",
+            "user_configurable": true
+          }
+        ],
+        "order": 0,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "system",
+            "device_summary": "x86_64/ARM64 CPU, GPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "arm64",
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "metal",
+            "device_summary": "Apple Silicon GPU",
+            "devices": [
+              {
+                "device": "metal",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "macos"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "cuda",
+            "device_summary": "NVIDIA GPUs (Turing or newer)**",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": [
+                  "sm_100",
+                  "sm_120",
+                  "sm_121",
+                  "sm_75",
+                  "sm_80",
+                  "sm_86",
+                  "sm_89",
+                  "sm_90"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "vulkan",
+            "device_summary": "x86_64 CPU, AMD iGPU, AMD dGPU; ARM64 CPU/GPU (Linux)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": []
+              },
+              {
+                "device": "cpu",
+                "families": [
+                  "arm64",
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "rocm",
+            "device_summary": "AMD GPUs supported by ROCm",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx103X",
+                  "gfx110X",
+                  "gfx1150",
+                  "gfx1151",
+                  "gfx1152",
+                  "gfx120X",
+                  "gfx908",
+                  "gfx90a",
+                  "gfx942",
+                  "gfx950"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "cpu",
+            "device_summary": "x86_64 CPU; ARM64 CPU (Linux)",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "arm64",
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "nathanw",
+            "device_summary": "AMD Strix Halo (Vulkan performance fork)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx1151"
+                ]
+              }
+            ],
+            "format": "container",
+            "os": [
+              "linux"
+            ],
+            "tier": "guest"
+          },
+          {
+            "backend": "halobox",
+            "device_summary": "AMD Strix Halo (Halo Box ROCm fork)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx1151"
+                ]
+              }
+            ],
+            "format": "container",
+            "os": [
+              "linux"
+            ],
+            "tier": "guest"
+          }
+        ],
+        "supported_modes": [
+          "chat",
+          "embeddings",
+          "reranking",
+          "classification"
+        ],
+        "uses_ctx_size": true,
+        "web_display_name": "llama.cpp GPU"
+      },
+      "llamacpp-hrx": {
+        "backends": {
+          "hrx": {
+            "action": "",
+            "author": "AMD ROCm",
+            "can_uninstall": true,
+            "description": "Early access for AMD's experimental HRX GPU backend for llama.cpp.",
+            "devices": [],
+            "format": "native",
+            "license": "MIT",
+            "message": "Requires Linux",
+            "project_url": "https://github.com/ROCm/ggml-staging-automation",
+            "publisher": "AMD ROCm",
+            "state": "unsupported",
+            "tier": "experimental"
+          }
+        },
+        "display_name": "HRX GPU",
+        "experimental": false,
+        "modality": "Text generation",
+        "optional_checkpoints": [],
+        "options": [
+          {
+            "cli_flag": "--hrx-args",
+            "default": "",
+            "group": "HRX Options",
+            "help": "Custom arguments to pass to the HRX llama-server",
+            "name": "hrx_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          }
+        ],
+        "order": 1,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": false,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "hrx",
+            "device_summary": "AMD GPUs (gfx1100, gfx1151)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx1100",
+                  "gfx1151"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "chat"
+        ],
+        "uses_ctx_size": true,
+        "web_display_name": "HRX GPU"
+      },
+      "loom": {
+        "backends": {
+          "hrx": {
+            "action": "",
+            "author": "AMD Loom",
+            "description": "AMD's experimental HRX Loom runtime, serving compiled Loom model bundles.",
+            "devices": [],
+            "format": "native",
+            "license": "Apache-2.0",
+            "message": "Unsupported GPU: gfx103X",
+            "project_url": "https://github.com/ROCm/hrx-system",
+            "publisher": "AMD Loom",
+            "state": "unsupported",
+            "tier": "experimental"
+          },
+          "system": {
+            "action": "",
+            "author": "AMD Loom",
+            "can_uninstall": true,
+            "description": "The loom-serve already installed on this Linux system, from a distribution package or your own build.",
+            "devices": [],
+            "format": "native",
+            "license": "Apache-2.0",
+            "message": "Requires Linux",
+            "project_url": "https://github.com/ROCm/hrx-system",
+            "publisher": "Your system",
+            "state": "unsupported",
+            "tier": "experimental"
+          }
+        },
+        "display_name": "Loom",
+        "experimental": false,
+        "modality": "Text generation",
+        "optional_checkpoints": [],
+        "options": [
+          {
+            "cli_flag": "--loom",
+            "default": "",
+            "group": "Loom Options",
+            "help": "Loom backend to use",
+            "name": "loom_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--loom-args",
+            "default": "",
+            "group": "Loom Options",
+            "help": "Custom arguments to pass to loom-serve",
+            "name": "loom_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--parallel-requests",
+            "default": 0,
+            "group": "Loom Options",
+            "help": "Chat requests that run at the same time in total, on an elastic KV pool (1-8; 0 = the card's setting); reload required",
+            "name": "parallel_requests",
+            "type_name": "SIZE",
+            "user_configurable": true
+          }
+        ],
+        "order": 2,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "system",
+            "device_summary": "AMD Strix Halo (gfx1151), Radeon gfx1201 32 GB (AI PRO R9700), Radeon gfx1201 16 GB (RX 9070 XT, RX 9070)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx1151",
+                  "gfx1201"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "hrx",
+            "device_summary": "AMD Strix Halo (gfx1151), Radeon gfx1201 32 GB (AI PRO R9700), Radeon gfx1201 16 GB (RX 9070 XT, RX 9070)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx1151",
+                  "gfx120X"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "chat"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "Loom"
+      },
+      "moonshine": {
+        "backends": {
+          "cpu": {
+            "action": "lemonade backends install moonshine:cpu",
+            "author": "Moonshine AI (Useful Sensors)",
+            "description": "Moonshine speech recognition on the CPU, small and fast enough for live transcription.",
+            "devices": [
+              "cpu"
+            ],
+            "download_filename": "moonshine-server-moonshine0.0.62-windows-x64.zip",
+            "format": "python",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/moonshine-ai/moonshine",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/moonshine-server-rocm/releases/tag/moonshine0.0.62",
+            "state": "installable",
+            "tier": "core",
+            "version": "moonshine0.0.62"
+          }
+        },
+        "default_backend": "cpu",
+        "display_name": "Moonshine",
+        "experimental": false,
+        "modality": "Speech-to-text",
+        "optional_checkpoints": [],
+        "options": [
+          {
+            "cli_flag": "--moonshine-args",
+            "default": "",
+            "group": "Moonshine Options",
+            "help": "Custom arguments to pass to moonshine-server",
+            "name": "moonshine_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          }
+        ],
+        "order": 5,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": false,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "cpu",
+            "device_summary": "x86_64/arm64 CPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "python",
+            "os": [
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "cpu",
+            "device_summary": "x86_64/arm64 CPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "arm64",
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "python",
+            "os": [
+              "linux"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "cpu",
+            "device_summary": "x86_64/arm64 CPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "arm64"
+                ]
+              }
+            ],
+            "format": "python",
+            "os": [
+              "macos"
+            ],
+            "tier": "core"
+          }
+        ],
+        "supported_modes": [
+          "transcription"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "Moonshine"
+      },
+      "onnxruntime": {
+        "backends": {
+          "cpu": {
+            "action": "lemonade backends install onnxruntime:cpu",
+            "author": "Microsoft",
+            "description": "Microsoft's ONNX Runtime on the CPU, serving the small classifiers the router uses.",
+            "devices": [
+              "cpu"
+            ],
+            "download_filename": "ort-server-0.4.0-windows-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/microsoft/onnxruntime",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/ort-server/releases/tag/0.4.0",
+            "state": "installable",
+            "tier": "experimental",
+            "version": "0.4.0"
+          }
+        },
+        "default_backend": "cpu",
+        "display_name": "ONNX Runtime",
+        "experimental": true,
+        "modality": "Text classification",
+        "optional_checkpoints": [],
+        "options": [
+          {
+            "cli_flag": "--onnxruntime-args",
+            "default": "",
+            "group": "ONNX Runtime Options",
+            "help": "Custom arguments to pass to ort-server",
+            "name": "onnxruntime_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          }
+        ],
+        "order": 19,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": false,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "cpu",
+            "device_summary": "x86_64 CPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "cpu",
+            "device_summary": "x86_64/arm64 CPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "arm64",
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "cpu",
+            "device_summary": "arm64 CPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "arm64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "macos"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "classification"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "ONNX Runtime"
+      },
+      "openmoss": {
+        "backends": {
+          "cuda": {
+            "action": "",
+            "author": "Piotr Wilkin (pwilkin)",
+            "description": "MOSS speech and sound-effect models in C++/GGML on top of llama.cpp, on NVIDIA GPUs.",
+            "devices": [],
+            "download_filename": "moss-tts-cuda-windows-x64.zip",
+            "format": "native",
+            "license": "Apache-2.0",
+            "message": "Unsupported GPU",
+            "project_url": "https://github.com/pwilkin/openmoss",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/openmoss/releases/tag/v0.3.0",
+            "state": "unsupported",
+            "tier": "experimental",
+            "version": "v0.3.0"
+          },
+          "vulkan": {
+            "action": "lemonade backends install openmoss:vulkan",
+            "author": "Piotr Wilkin (pwilkin)",
+            "description": "MOSS speech and sound-effect models in C++/GGML on top of llama.cpp, on Vulkan-capable GPUs.",
+            "devices": [
+              "amd_gpu",
+              "cpu"
+            ],
+            "download_filename": "moss-tts-vulkan-windows-x64.zip",
+            "format": "native",
+            "license": "Apache-2.0",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/pwilkin/openmoss",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/openmoss/releases/tag/v0.3.0",
+            "state": "installable",
+            "tier": "experimental",
+            "version": "v0.3.0"
+          }
+        },
+        "default_backend": "vulkan",
+        "display_name": "OpenMOSS TTS",
+        "experimental": true,
+        "modality": "Text-to-speech",
+        "optional_checkpoints": [
+          "main_extras",
+          "voicegen",
+          "voicegen_extras"
+        ],
+        "options": [
+          {
+            "cli_flag": "--openmoss-device",
+            "default": "",
+            "group": "Text-to-Speech Options",
+            "help": "GPU to use: CUDA0, CUDA1, ... or a GPU's uuid from system-info; auto selects automatically",
+            "name": "openmoss_device",
+            "type_name": "DEVICES",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--openmoss",
+            "default": "",
+            "group": "Text-to-Speech Options",
+            "help": "OpenMOSS TTS backend to use",
+            "name": "openmoss_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 0,
+            "group": "Text-to-Speech Options",
+            "help": "Sample rate of the PCM this model emits, reported as X-MOSS-Sample-Rate (0 omits the header)",
+            "name": "pcm_sample_rate",
+            "type_name": "SIZE",
+            "user_configurable": false
+          },
+          {
+            "cli_flag": "",
+            "default": 0,
+            "group": "Text-to-Speech Options",
+            "help": "Channel count of the PCM this model emits, reported as X-MOSS-Channels (0 omits the header)",
+            "name": "pcm_channels",
+            "type_name": "SIZE",
+            "user_configurable": false
+          }
+        ],
+        "order": 21,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "cuda",
+            "device_summary": "NVIDIA GPUs",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "vulkan",
+            "device_summary": "Vulkan-capable GPUs",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": []
+              },
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              },
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "tts",
+          "audio-generation"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "OpenMOSS TTS"
+      },
+      "ryzenai-llm": {
+        "backends": {
+          "npu": {
+            "action": "",
+            "author": "AMD",
+            "description": "AMD's Ryzen AI software stack running ONNX Runtime GenAI LLMs on the NPU.",
+            "devices": [],
+            "download_filename": "ryzenai-server.zip",
+            "format": "native",
+            "license": "MIT (server) and AMD EULA (Ryzen AI libraries)",
+            "message": "Requires AMD XDNA 2 AMD NPU",
+            "project_url": "https://github.com/lemonade-sdk/ryzenai-server",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/ryzenai-server/releases/tag/v1.9.0",
+            "state": "unsupported",
+            "tier": "core",
+            "version": "v1.9.0"
+          }
+        },
+        "display_name": "Ryzen AI LLM",
+        "experimental": false,
+        "modality": "Text generation",
+        "optional_checkpoints": [],
+        "options": [],
+        "order": 9,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": false,
+        "slot_policy": "exclusive_npu",
+        "support": [
+          {
+            "backend": "npu",
+            "device_summary": "XDNA2 NPU",
+            "devices": [
+              {
+                "device": "amd_npu",
+                "families": [
+                  "XDNA2"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "windows"
+            ],
+            "tier": "core"
+          }
+        ],
+        "supported_modes": [
+          "chat"
+        ],
+        "uses_ctx_size": true,
+        "web_display_name": "Ryzen AI SW NPU"
+      },
+      "sd-cpp": {
+        "backends": {
+          "cpu": {
+            "action": "lemonade backends install sd-cpp:cpu",
+            "author": "leejet",
+            "description": "stable-diffusion.cpp on the CPU alone.",
+            "devices": [
+              "cpu"
+            ],
+            "download_filename": "sd-master-b115a63-bin-win-cpu-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/leejet/stable-diffusion.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/stable-diffusion.cpp/releases/tag/master-1106-b115a63",
+            "state": "installable",
+            "tier": "core",
+            "version": "master-1106-b115a63"
+          },
+          "cuda": {
+            "action": "",
+            "author": "leejet",
+            "description": "stable-diffusion.cpp image generation on NVIDIA GPUs.",
+            "devices": [],
+            "format": "native",
+            "license": "MIT",
+            "message": "Unsupported GPU",
+            "project_url": "https://github.com/leejet/stable-diffusion.cpp",
+            "publisher": "lemonade-sdk",
+            "state": "unsupported",
+            "tier": "core"
+          },
+          "metal": {
+            "action": "",
+            "author": "leejet",
+            "can_uninstall": true,
+            "description": "stable-diffusion.cpp image generation accelerated by Metal on Apple Silicon GPUs.",
+            "devices": [],
+            "format": "native",
+            "license": "MIT",
+            "message": "Requires macOS",
+            "project_url": "https://github.com/leejet/stable-diffusion.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/stable-diffusion.cpp/releases/tag/master-1106-b115a63",
+            "state": "unsupported",
+            "tier": "core",
+            "version": "master-1106-b115a63"
+          },
+          "rocm": {
+            "action": "lemonade backends install sd-cpp:rocm",
+            "author": "leejet",
+            "description": "stable-diffusion.cpp specialized for AMD GPUs, built against ROCm from TheRock.",
+            "devices": [
+              "amd_gpu"
+            ],
+            "download_filename": "sd-master-5519d71-bin-win-rocm-10.2.0-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/leejet/stable-diffusion.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/stable-diffusion.cpp/releases/tag/master-1117-5519d71",
+            "state": "installable",
+            "tier": "core",
+            "version": "master-1117-5519d71"
+          },
+          "vulkan": {
+            "action": "lemonade backends install sd-cpp:vulkan",
+            "author": "leejet",
+            "description": "Cross-platform stable-diffusion.cpp GPU runtime for most AMD and NVIDIA GPUs.",
+            "devices": [
+              "amd_gpu",
+              "cpu"
+            ],
+            "download_filename": "sd-master-b115a63-bin-win-vulkan-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/leejet/stable-diffusion.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/stable-diffusion.cpp/releases/tag/master-1106-b115a63",
+            "state": "installable",
+            "tier": "core",
+            "version": "master-1106-b115a63"
+          }
+        },
+        "default_backend": "vulkan",
+        "display_name": "StableDiffusion.cpp",
+        "experimental": false,
+        "modality": "Image generation",
+        "optional_checkpoints": [
+          "text_encoder",
+          "vae",
+          "t5xxl"
+        ],
+        "options": [
+          {
+            "cli_flag": "--sdcpp",
+            "default": "",
+            "group": "Stable Diffusion Options",
+            "help": "SD.cpp backend to use",
+            "name": "sd-cpp_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--sdcpp-device",
+            "default": "",
+            "group": "Stable Diffusion Options",
+            "help": "GPU to use: ROCm0, CUDA1, Vulkan0, ... or a GPU's uuid or pci_bus_id from system-info; empty selects automatically",
+            "name": "sd-cpp_device",
+            "type_name": "DEVICES",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--sdcpp-args",
+            "default": "",
+            "group": "Stable Diffusion Options",
+            "help": "Custom arguments to pass to sd-server (must not conflict with managed args)",
+            "name": "sdcpp_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 20,
+            "group": "Stable Diffusion Options",
+            "help": "Number of diffusion steps",
+            "name": "steps",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 7.0,
+            "group": "Stable Diffusion Options",
+            "help": "Classifier-free guidance scale",
+            "name": "cfg_scale",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 512,
+            "group": "Stable Diffusion Options",
+            "help": "Output image width",
+            "name": "width",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 512,
+            "group": "Stable Diffusion Options",
+            "help": "Output image height",
+            "name": "height",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": "",
+            "group": "Stable Diffusion Options",
+            "help": "Sampling method",
+            "name": "sampling_method",
+            "type_name": "ARGS",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 0.0,
+            "group": "Stable Diffusion Options",
+            "help": "Flow shift",
+            "name": "flow_shift",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 33,
+            "group": "Stable Diffusion Options",
+            "help": "Number of video frames",
+            "name": "video_frames",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 16,
+            "group": "Stable Diffusion Options",
+            "help": "Video frames per second",
+            "name": "fps",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 0,
+            "group": "Stable Diffusion Options",
+            "help": "Largest output area, in pixels, that images/edits infers from the first reference image when size is omitted (0 = server default)",
+            "name": "soft_pixel_cap",
+            "type_name": "SIZE",
+            "user_configurable": false
+          }
+        ],
+        "order": 7,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "metal",
+            "device_summary": "Apple Silicon GPU",
+            "devices": [
+              {
+                "device": "metal",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "macos"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "cuda",
+            "device_summary": "NVIDIA GPUs (Turing or newer)**",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": [
+                  "sm_100",
+                  "sm_120",
+                  "sm_121",
+                  "sm_75",
+                  "sm_80",
+                  "sm_86",
+                  "sm_89",
+                  "sm_90"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "vulkan",
+            "device_summary": "Vulkan-capable GPUs",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": []
+              },
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              },
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "rocm",
+            "device_summary": "Supported AMD ROCm iGPU/dGPU families*",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx103X",
+                  "gfx110X",
+                  "gfx1150",
+                  "gfx1151",
+                  "gfx1152",
+                  "gfx120X"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "cpu",
+            "device_summary": "x86_64 CPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          }
+        ],
+        "supported_modes": [
+          "image",
+          "video"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "stable-diffusion.cpp"
+      },
+      "strata": {
+        "backends": {
+          "cuda": {
+            "action": "",
+            "author": "Niko1221",
+            "description": "Strata's Qwen inference engine with its bundled Python HTTP server.",
+            "devices": [],
+            "download_filename": "strata-engine-0.1.59-windows-x86_64-cuda-cuda12.tar.gz",
+            "format": "python",
+            "license": "MIT",
+            "message": "Unsupported GPU",
+            "project_url": "https://github.com/Niko1221/Strata",
+            "publisher": "Niko1221",
+            "release_url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.13",
+            "state": "unsupported",
+            "tier": "experimental",
+            "version": "v0.2.13"
+          },
+          "metal": {
+            "action": "",
+            "author": "Niko1221",
+            "can_uninstall": true,
+            "description": "Strata's Qwen inference engine for Apple Silicon.",
+            "devices": [],
+            "format": "python",
+            "license": "MIT",
+            "message": "Requires macOS",
+            "project_url": "https://github.com/Niko1221/Strata",
+            "publisher": "Niko1221",
+            "state": "unsupported",
+            "tier": "experimental"
+          },
+          "rocm": {
+            "action": "",
+            "author": "Niko1221",
+            "description": "Strata's Qwen inference engine with its bundled Python HTTP server.",
+            "devices": [],
+            "format": "python",
+            "license": "MIT",
+            "message": "Unsupported GPU: gfx103X",
+            "project_url": "https://github.com/Niko1221/Strata",
+            "publisher": "Niko1221",
+            "state": "unsupported",
+            "tier": "experimental"
+          },
+          "sycl": {
+            "action": "",
+            "author": "Niko1221",
+            "can_uninstall": true,
+            "description": "Strata's MoE inference engine for Intel Arc.",
+            "devices": [],
+            "format": "python",
+            "license": "MIT",
+            "message": "Requires Linux",
+            "project_url": "https://github.com/Niko1221/Strata",
+            "publisher": "Niko1221",
+            "state": "unsupported",
+            "tier": "experimental"
+          }
+        },
+        "display_name": "Strata",
+        "experimental": false,
+        "modality": "Text generation",
+        "optional_checkpoints": [
+          "shard_2",
+          "shard_3",
+          "shard_4",
+          "shard_5",
+          "shard_6",
+          "dense",
+          "ple",
+          "embd"
+        ],
+        "options": [
+          {
+            "cli_flag": "--strata",
+            "default": "",
+            "group": "Strata Options",
+            "help": "Strata backend to use",
+            "name": "strata_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--strata-parallel",
+            "default": 1,
+            "group": "Strata Options",
+            "help": "Concurrent Strata slots (1-8); each slot allocates its own context",
+            "name": "strata_parallel",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--strata-args",
+            "default": "",
+            "group": "Strata Options",
+            "help": "Additional Strata engine arguments; model, context and serving mode are managed by Lemonade",
+            "name": "strata_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          }
+        ],
+        "order": 3,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "cuda",
+            "device_summary": "NVIDIA Turing and newer",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": [
+                  "sm_120",
+                  "sm_75",
+                  "sm_86",
+                  "sm_89"
+                ]
+              }
+            ],
+            "format": "python",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "rocm",
+            "device_summary": "AMD RX 6000/7000/9000, AI PRO R9700, Strix Halo",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx1030",
+                  "gfx1031",
+                  "gfx1100",
+                  "gfx1101",
+                  "gfx1102",
+                  "gfx1151",
+                  "gfx1200",
+                  "gfx1201"
+                ]
+              }
+            ],
+            "format": "python",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "sycl",
+            "device_summary": "Intel Arc A/B",
+            "devices": [
+              {
+                "device": "intel_gpu",
+                "families": [
+                  "arc"
+                ]
+              }
+            ],
+            "format": "python",
+            "os": [
+              "linux"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "cuda",
+            "device_summary": "NVIDIA GB10",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": [
+                  "sm_121"
+                ]
+              }
+            ],
+            "format": "python",
+            "os": [
+              "linux"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "metal",
+            "device_summary": "Apple Silicon",
+            "devices": [
+              {
+                "device": "metal",
+                "families": []
+              }
+            ],
+            "format": "python",
+            "os": [
+              "macos"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "chat"
+        ],
+        "uses_ctx_size": true,
+        "web_display_name": "Strata"
+      },
+      "thenoise": {
+        "backends": {
+          "cuda": {
+            "action": "",
+            "author": "lemonade-sdk",
+            "description": "Lemonade's PyTorch image, video and 3D generation engine, on NVIDIA GPUs.",
+            "devices": [],
+            "download_filename": "thenoise-0.20.1-rocm10.3.0-cuda-win-x64.zip",
+            "format": "python",
+            "license": "Apache-2.0",
+            "message": "Unsupported GPU",
+            "project_url": "https://github.com/lemonade-sdk/thenoise",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/thenoise/releases/tag/thenoise-0.20.1-rocm10.3.0",
+            "state": "unsupported",
+            "tier": "experimental",
+            "version": "thenoise-0.20.1-rocm10.3.0"
+          },
+          "rocm": {
+            "action": "lemonade backends install thenoise:rocm",
+            "author": "lemonade-sdk",
+            "description": "Lemonade's PyTorch image, video and 3D generation engine, tuned for AMD GPUs.",
+            "devices": [
+              "amd_gpu"
+            ],
+            "download_filename": "thenoise-0.20.1-rocm10.3.0-gfx103X-win-x64.zip",
+            "format": "python",
+            "license": "Apache-2.0",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/lemonade-sdk/thenoise",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/thenoise/releases/tag/thenoise-0.20.1-rocm10.3.0",
+            "state": "installable",
+            "tier": "core",
+            "version": "thenoise-0.20.1-rocm10.3.0"
+          }
+        },
+        "default_backend": "rocm",
+        "display_name": "TheNoise",
+        "experimental": false,
+        "modality": "Image generation",
+        "optional_checkpoints": [
+          "text_encoder",
+          "vae",
+          "dit_low",
+          "audio_vae",
+          "spatial_upscaler",
+          "text_projection"
+        ],
+        "options": [
+          {
+            "cli_flag": "--thenoise",
+            "default": "",
+            "group": "TheNoise Options",
+            "help": "TheNoise backend to use",
+            "name": "thenoise_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--thenoise-device",
+            "default": "",
+            "group": "TheNoise Options",
+            "help": "GPU to use: ROCm0, CUDA1, ... or a GPU's uuid or pci_bus_id from system-info; empty selects automatically",
+            "name": "thenoise_device",
+            "type_name": "DEVICES",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 20,
+            "group": "TheNoise Options",
+            "help": "Number of denoising steps",
+            "name": "steps",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 7.0,
+            "group": "TheNoise Options",
+            "help": "CFG scale (<= 1.0 disables CFG)",
+            "name": "cfg_scale",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 512,
+            "group": "TheNoise Options",
+            "help": "Output image width",
+            "name": "width",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 512,
+            "group": "TheNoise Options",
+            "help": "Output image height",
+            "name": "height",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": "",
+            "group": "TheNoise Options",
+            "help": "Denoising solver (e.g. euler, er_sde, unipc)",
+            "name": "sampler",
+            "type_name": "ARGS",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 0,
+            "group": "TheNoise Options",
+            "help": "Mesh extraction grid resolution (8-768; 0 = model default)",
+            "name": "octree_resolution",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 0.05,
+            "group": "TheNoise Options",
+            "help": "Fraction of mesh triangles to retain (0.001-1.0)",
+            "name": "triangles",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 33,
+            "group": "TheNoise Options",
+            "help": "Number of video frames",
+            "name": "video_frames",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 16,
+            "group": "TheNoise Options",
+            "help": "Video frames per second",
+            "name": "fps",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 0.0,
+            "group": "TheNoise Options",
+            "help": "Video flow shift (0 = model default)",
+            "name": "flow_shift",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": "",
+            "group": "TheNoise Options",
+            "help": "Negative prompt",
+            "name": "negative_prompt",
+            "type_name": "ARGS",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": false,
+            "group": "TheNoise Options",
+            "help": "Nyquist notch post-filter (removes 2px grid artifacts)",
+            "name": "qwen_vae_enhance",
+            "type_name": "BOOL",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 0.0,
+            "group": "TheNoise Options",
+            "help": "Film grain strength (0.0-10.0)",
+            "name": "film_grain",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 0.0,
+            "group": "TheNoise Options",
+            "help": "RCAS sharpening strength (0.0-1.0)",
+            "name": "sharpening",
+            "type_name": "SIZE",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": "",
+            "group": "TheNoise Options",
+            "help": "Comma-separated LoRA specs, e.g. \"style:0.8,sub/detail:0.5\"",
+            "name": "lora_specs",
+            "type_name": "ARGS",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "",
+            "default": 0,
+            "group": "TheNoise Options",
+            "help": "Largest output area, in pixels, that images/edits infers from the first reference image when size is omitted (0 = server default)",
+            "name": "soft_pixel_cap",
+            "type_name": "SIZE",
+            "user_configurable": false
+          }
+        ],
+        "order": 11,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "rocm",
+            "device_summary": "Supported AMD ROCm families",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx103X",
+                  "gfx110X",
+                  "gfx1150",
+                  "gfx1151",
+                  "gfx1152",
+                  "gfx120X"
+                ]
+              }
+            ],
+            "format": "python",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "cuda",
+            "device_summary": "NVIDIA GPUs",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "python",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "image",
+          "video",
+          "3d"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "thenoise"
+      },
+      "thinksound": {
+        "backends": {
+          "cuda": {
+            "action": "",
+            "author": "Piotr Wilkin (pwilkin)",
+            "description": "ThinkSound text-to-sound-effect generation, reimplemented in C++/GGML, on NVIDIA GPUs.",
+            "devices": [],
+            "download_filename": "thinksound-cuda-windows-x64.zip",
+            "format": "native",
+            "license": "",
+            "message": "Unsupported GPU",
+            "project_url": "https://github.com/pwilkin/thinksound.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/thinksound.cpp/releases/tag/v0.1.2",
+            "state": "unsupported",
+            "tier": "experimental",
+            "version": "v0.1.2"
+          },
+          "rocm": {
+            "action": "lemonade backends install thinksound:rocm",
+            "author": "Piotr Wilkin (pwilkin)",
+            "description": "ThinkSound text-to-sound-effect generation, reimplemented in C++/GGML, specialized for AMD GPUs.",
+            "devices": [
+              "amd_gpu"
+            ],
+            "download_filename": "thinksound-rocm-windows-x64.zip",
+            "format": "native",
+            "license": "",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/pwilkin/thinksound.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/thinksound.cpp/releases/tag/v0.1.2",
+            "state": "installable",
+            "tier": "experimental",
+            "version": "v0.1.2"
+          },
+          "vulkan": {
+            "action": "lemonade backends install thinksound:vulkan",
+            "author": "Piotr Wilkin (pwilkin)",
+            "description": "ThinkSound text-to-sound-effect generation, reimplemented in C++/GGML, on Vulkan-capable GPUs.",
+            "devices": [
+              "amd_gpu",
+              "cpu"
+            ],
+            "download_filename": "thinksound-vulkan-windows-x64.zip",
+            "format": "native",
+            "license": "",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/pwilkin/thinksound.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/thinksound.cpp/releases/tag/v0.1.2",
+            "state": "installable",
+            "tier": "experimental",
+            "version": "v0.1.2"
+          }
+        },
+        "default_backend": "vulkan",
+        "display_name": "ThinkSound",
+        "experimental": true,
+        "modality": "Audio generation",
+        "optional_checkpoints": [
+          "t5",
+          "metaclip_text",
+          "vae",
+          "t5_tokenizer",
+          "clip_tokenizer"
+        ],
+        "options": [
+          {
+            "cli_flag": "--thinksound-device",
+            "default": "",
+            "group": "Audio Generation Options",
+            "help": "GPU to use: ROCm0, CUDA1, ... or a GPU's uuid or pci_bus_id from system-info; auto selects automatically",
+            "name": "thinksound_device",
+            "type_name": "DEVICES",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--thinksound",
+            "default": "",
+            "group": "Audio Generation Options",
+            "help": "ThinkSound backend to use",
+            "name": "thinksound_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          }
+        ],
+        "order": 17,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "cuda",
+            "device_summary": "NVIDIA GPUs",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "vulkan",
+            "device_summary": "Vulkan-capable GPUs",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": []
+              },
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              },
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "rocm",
+            "device_summary": "Supported AMD ROCm iGPU/dGPU families (ROCm via TheRock)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx103X",
+                  "gfx110X",
+                  "gfx1150",
+                  "gfx1151",
+                  "gfx1152",
+                  "gfx120X"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "audio-generation"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "ThinkSound"
+      },
+      "trellis": {
+        "backends": {
+          "cuda": {
+            "action": "",
+            "author": "Piotr Wilkin (pwilkin)",
+            "description": "Microsoft's TRELLIS.2 image-to-3D pipeline in C++/GGML, on NVIDIA GPUs.",
+            "devices": [],
+            "download_filename": "trellis-cuda-windows-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Unsupported GPU",
+            "project_url": "https://github.com/pwilkin/trellis.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/trellis.cpp/releases/tag/v0.8.1",
+            "state": "unsupported",
+            "tier": "experimental",
+            "version": "v0.8.1"
+          },
+          "cuda12": {
+            "action": "",
+            "author": "Piotr Wilkin (pwilkin)",
+            "description": "Microsoft's TRELLIS.2 image-to-3D pipeline in C++/GGML, built with CUDA 12 for older NVIDIA GPUs.",
+            "devices": [],
+            "download_filename": "trellis-cuda12-windows-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Unsupported GPU",
+            "project_url": "https://github.com/pwilkin/trellis.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/trellis.cpp/releases/tag/v0.8.1",
+            "state": "unsupported",
+            "tier": "experimental",
+            "version": "v0.8.1"
+          },
+          "rocm": {
+            "action": "lemonade backends install trellis:rocm",
+            "author": "Piotr Wilkin (pwilkin)",
+            "description": "Microsoft's TRELLIS.2 image-to-3D pipeline in C++/GGML, specialized for AMD GPUs.",
+            "devices": [
+              "amd_gpu"
+            ],
+            "download_filename": "trellis-rocm-windows-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/pwilkin/trellis.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/trellis.cpp/releases/tag/v0.8.1",
+            "state": "installable",
+            "tier": "experimental",
+            "version": "v0.8.1"
+          },
+          "vulkan": {
+            "action": "lemonade backends install trellis:vulkan",
+            "author": "Piotr Wilkin (pwilkin)",
+            "description": "Microsoft's TRELLIS.2 image-to-3D pipeline in C++/GGML, on Vulkan-capable GPUs.",
+            "devices": [
+              "amd_gpu",
+              "cpu"
+            ],
+            "download_filename": "trellis-vulkan-windows-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/pwilkin/trellis.cpp",
+            "publisher": "Piotr Wilkin (pwilkin)",
+            "release_url": "https://github.com/pwilkin/trellis.cpp/releases/tag/v0.8.1",
+            "state": "installable",
+            "tier": "experimental",
+            "version": "v0.8.1"
+          }
+        },
+        "default_backend": "vulkan",
+        "display_name": "TRELLIS.2",
+        "experimental": true,
+        "modality": "3D generation",
+        "optional_checkpoints": [],
+        "options": [
+          {
+            "cli_flag": "--trellis-device",
+            "default": "",
+            "group": "3D Generation Options",
+            "help": "GPU to use: ROCm0, CUDA1, ... or a GPU's uuid or pci_bus_id from system-info; auto selects automatically",
+            "name": "trellis_device",
+            "type_name": "DEVICES",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--trellis",
+            "default": "",
+            "group": "3D Generation Options",
+            "help": "Trellis backend to use",
+            "name": "trellis_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--trellis-args",
+            "default": "",
+            "group": "3D Generation Options",
+            "help": "Custom arguments to pass to trellis-server",
+            "name": "trellis_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          }
+        ],
+        "order": 20,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "cuda12",
+            "device_summary": "NVIDIA Pascal/Volta GPUs (CUDA 12)",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": [
+                  "sm_60",
+                  "sm_61",
+                  "sm_62",
+                  "sm_70",
+                  "sm_72"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "cuda",
+            "device_summary": "NVIDIA GPUs",
+            "devices": [
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "vulkan",
+            "device_summary": "Vulkan-capable GPUs",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": []
+              },
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              },
+              {
+                "device": "nvidia_gpu",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          },
+          {
+            "backend": "rocm",
+            "device_summary": "Supported AMD ROCm iGPU/dGPU families (ROCm via TheRock)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx103X",
+                  "gfx110X",
+                  "gfx1150",
+                  "gfx1151",
+                  "gfx1152",
+                  "gfx120X"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "3d"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "TRELLIS.2"
+      },
+      "vllm": {
+        "backends": {
+          "rocm": {
+            "action": "",
+            "author": "vLLM project",
+            "can_uninstall": true,
+            "description": "vLLM, the high-throughput serving engine for batched requests, packaged with ROCm PyTorch.",
+            "devices": [],
+            "format": "python",
+            "license": "Apache-2.0",
+            "message": "Requires Linux",
+            "project_url": "https://github.com/vllm-project/vllm",
+            "publisher": "AMD",
+            "state": "unsupported",
+            "tier": "experimental"
+          }
+        },
+        "display_name": "vLLM ROCm",
+        "experimental": false,
+        "modality": "Text generation",
+        "optional_checkpoints": [],
+        "options": [
+          {
+            "cli_flag": "--vllm",
+            "default": "",
+            "group": "vLLM Options",
+            "help": "vLLM backend to use",
+            "name": "vllm_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--vllm-args",
+            "default": "",
+            "group": "vLLM Options",
+            "help": "Custom arguments to pass to vllm-server",
+            "name": "vllm_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          }
+        ],
+        "order": 10,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "rocm",
+            "device_summary": "AMD ROCm iGPU/dGPU and Instinct (gfx1150, gfx1151, gfx110X, gfx120X, gfx942, gfx950)",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx110X",
+                  "gfx1150",
+                  "gfx1151",
+                  "gfx120X",
+                  "gfx942",
+                  "gfx950"
+                ]
+              }
+            ],
+            "format": "python",
+            "os": [
+              "linux"
+            ],
+            "tier": "experimental"
+          }
+        ],
+        "supported_modes": [
+          "chat"
+        ],
+        "uses_ctx_size": true,
+        "web_display_name": "vLLM ROCm"
+      },
+      "whispercpp": {
+        "backends": {
+          "cpu": {
+            "action": "lemonade backends install whispercpp:cpu",
+            "author": "ggml-org",
+            "description": "whisper.cpp on the CPU alone.",
+            "devices": [
+              "cpu"
+            ],
+            "download_filename": "whisper-v1.8.4-windows-cpu-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/ggml-org/whisper.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/whisper.cpp-rocm/releases/tag/v1.8.4",
+            "state": "installable",
+            "tier": "core",
+            "version": "v1.8.4"
+          },
+          "metal": {
+            "action": "",
+            "author": "ggml-org",
+            "can_uninstall": true,
+            "description": "whisper.cpp accelerated by Metal on Apple Silicon GPUs.",
+            "devices": [],
+            "download_filename": "whisper-v1.8.4-darwin-metal-arm64.tar.gz",
+            "format": "native",
+            "license": "MIT",
+            "message": "Requires macOS",
+            "project_url": "https://github.com/ggml-org/whisper.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/whisper.cpp-rocm/releases/tag/v1.8.4",
+            "state": "unsupported",
+            "tier": "core",
+            "version": "v1.8.4"
+          },
+          "npu": {
+            "action": "",
+            "author": "ggml-org",
+            "description": "whisper.cpp with its encoder offloaded to the Ryzen AI NPU.",
+            "devices": [],
+            "download_filename": "whisper-v1.8.4-windows-npu-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Requires AMD XDNA 2 AMD NPU",
+            "project_url": "https://github.com/ggml-org/whisper.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/whisper.cpp-rocm/releases/tag/v1.8.4",
+            "state": "unsupported",
+            "tier": "core",
+            "version": "v1.8.4"
+          },
+          "rocm": {
+            "action": "",
+            "author": "ggml-org",
+            "description": "whisper.cpp specialized for AMD GPUs, built against ROCm from TheRock.",
+            "devices": [],
+            "download_filename": "whisper-v1.8.4-windows-rocm-gfx103X.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Unsupported GPU: gfx103X",
+            "project_url": "https://github.com/ggml-org/whisper.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/whisper.cpp-rocm/releases/tag/v1.8.4",
+            "state": "unsupported",
+            "tier": "core",
+            "version": "v1.8.4"
+          },
+          "vulkan": {
+            "action": "lemonade backends install whispercpp:vulkan",
+            "author": "ggml-org",
+            "description": "Cross-platform whisper.cpp GPU runtime for most AMD and NVIDIA GPUs.",
+            "devices": [
+              "amd_gpu",
+              "cpu"
+            ],
+            "download_filename": "whisper-v1.8.4-windows-vulkan-x64.zip",
+            "format": "native",
+            "license": "MIT",
+            "message": "Backend is supported but not installed.",
+            "project_url": "https://github.com/ggml-org/whisper.cpp",
+            "publisher": "lemonade-sdk",
+            "release_url": "https://github.com/lemonade-sdk/whisper.cpp-rocm/releases/tag/v1.8.4",
+            "state": "installable",
+            "tier": "core",
+            "version": "v1.8.4"
+          }
+        },
+        "default_backend": "vulkan",
+        "display_name": "Whisper.cpp",
+        "experimental": false,
+        "modality": "Speech-to-text",
+        "optional_checkpoints": [
+          "npu_cache"
+        ],
+        "options": [
+          {
+            "cli_flag": "--whispercpp",
+            "default": "",
+            "group": "Whisper.cpp Options",
+            "help": "WhisperCpp backend to use",
+            "name": "whispercpp_backend",
+            "type_name": "BACKEND",
+            "user_configurable": true
+          },
+          {
+            "cli_flag": "--whispercpp-args",
+            "default": "",
+            "group": "Whisper.cpp Options",
+            "help": "Custom arguments to pass to whisper-server",
+            "name": "whispercpp_args",
+            "type_name": "ARGS",
+            "user_configurable": true
+          }
+        ],
+        "order": 4,
+        "required_checkpoints": [
+          "main"
+        ],
+        "selectable_backend": true,
+        "slot_policy": "standard",
+        "support": [
+          {
+            "backend": "npu",
+            "device_summary": "XDNA2 NPU",
+            "devices": [
+              {
+                "device": "amd_npu",
+                "families": [
+                  "XDNA2"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "metal",
+            "device_summary": "Apple Silicon GPU",
+            "devices": [
+              {
+                "device": "metal",
+                "families": []
+              }
+            ],
+            "format": "native",
+            "os": [
+              "macos"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "vulkan",
+            "device_summary": "x86_64 CPU",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": []
+              },
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "rocm",
+            "device_summary": "Supported AMD ROCm iGPU/dGPU families*",
+            "devices": [
+              {
+                "device": "amd_gpu",
+                "families": [
+                  "gfx110X",
+                  "gfx1150",
+                  "gfx1151",
+                  "gfx120X"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          },
+          {
+            "backend": "cpu",
+            "device_summary": "x86_64 CPU",
+            "devices": [
+              {
+                "device": "cpu",
+                "families": [
+                  "x86_64"
+                ]
+              }
+            ],
+            "format": "native",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "tier": "core"
+          }
+        ],
+        "supported_modes": [
+          "transcription"
+        ],
+        "uses_ctx_size": false,
+        "web_display_name": "whisper.cpp"
+      }
+    },
+    "unavailable_recipes": [],
+    "_mode": "live"
+  },
+  "levels": [
+    {
+      "concurrency": 1,
+      "wall_time_ms": 214.87,
+      "aggregate_tok_s": 297.85,
+      "mean_slot_tok_s": 368.22,
+      "speedup_vs_1": 1.0,
+      "cold_kv_hit_pct": 4.57,
+      "warm_kv_hit_pct": 96.99,
+      "distinct_slots": 1,
+      "prompt_tokens": 963,
+      "capacity_tokens": 5120
+    },
+    {
+      "concurrency": 4,
+      "wall_time_ms": 605.93,
+      "aggregate_tok_s": 422.49,
+      "mean_slot_tok_s": 115.26,
+      "speedup_vs_1": 1.42,
+      "cold_kv_hit_pct": 28.41,
+      "warm_kv_hit_pct": 99.17,
+      "distinct_slots": 4,
+      "prompt_tokens": 964,
+      "capacity_tokens": 5120
+    },
+    {
+      "concurrency": 8,
+      "wall_time_ms": 1008.98,
+      "aggregate_tok_s": 507.44,
+      "mean_slot_tok_s": 118.89,
+      "speedup_vs_1": 1.7,
+      "cold_kv_hit_pct": 98.43,
+      "warm_kv_hit_pct": 99.52,
+      "distinct_slots": 8,
+      "prompt_tokens": 968,
+      "capacity_tokens": 5120
+    }
+  ],
+  "markdown_report": "# Lemonade v2026.52.0 Parallel Slot & KV-Cache Benchmark Report\n\n- **Generated (UTC)**: `2026-12-29 10:10:25 UTC`\n- **Execution Mode**: `LIVE`\n- **Model Tested**: `Qwen3-0.6B-GGUF`\n- **Parallel Load Config**: `parallel.requests=8` (`parallel.verified=True`)\n- **CPU**: `AMD Ryzen 5 7600X 6-Core Processor (6 cores, 12 logical processors)`\n- **Primary GPU**: `AMD Radeon RX 6950 XT`\n- **Physical RAM**: `32.00 GB`\n\n## Concurrency Scaling & `x_lemonade_context` KV-Cache Telemetry\n\n| Parallel Slots | Wall Time (ms) | Aggregate tok/s | Mean Slot tok/s | Scaling vs 1-Slot | Cold KV Hit % | Warm KV Hit % | Distinct `slot_id`s |\n|---:|---:|---:|---:|---:|---:|---:|---:|\n| 1 | 214.9 | **297.85** | 368.22 | 1.00x | 4.6% | **97.0%** | 1 |\n| 4 | 605.9 | **422.49** | 115.26 | 1.42x | 28.4% | **99.2%** | 4 |\n| 8 | 1009.0 | **507.44** | 118.89 | 1.70x | 98.4% | **99.5%** | 8 |\n\n## Key Findings\n- Peak aggregate decode throughput reached **507.44 tok/s** at **8 concurrent slots** (**1.70x** over single-slot baseline).\n- Warm shared-prefix execution achieved up to **99.5%** prompt KV-cache reuse verified directly from Lemonade `v2026.52.0`'s `x_lemonade_context.cached_prompt_tokens`.\n- Reproducible via `python backend/bench_cli.py --model Qwen3-0.6B-GGUF --parallel-requests 8`.\n"
+}

@@ -23,6 +23,8 @@ async def _main() -> int:
     parser.add_argument("--url", default=DEFAULT_LEMONADE_URL, help="Lemonade server URL (default: http://127.0.0.1:13305)")
     parser.add_argument("--model", default="Qwen3-0.6B-GGUF", help="Model ID to benchmark")
     parser.add_argument("--slots", default="1,2,4,8", help="Comma-separated concurrency levels (1..8)")
+    parser.add_argument("--parallel-requests", type=int, default=None, help="Explicitly load model with parallel_requests (1..8) via /v1/load")
+    parser.add_argument("--prefix-repeat", type=int, default=1, help="Repeat shared system-prompt block N times (1..64) to stress-test KV prefix retention")
     parser.add_argument("--max-tokens", type=int, default=128, help="Max output tokens per slot")
     parser.add_argument("--reasoning-sweep", action="store_true", help="Also run reasoning_effort comparison")
     parser.add_argument("--demo", action="store_true", help="Run in offline replay mode if server is absent")
@@ -32,7 +34,7 @@ async def _main() -> int:
 
     levels = [int(x.strip()) for x in args.slots.split(",") if x.strip()]
     client = LemonadeClient(base_url=args.url)
-    print(f"[OmniPulse Bench] Target={args.url} | Model={args.model} | Slots={levels}")
+    print(f"[OmniPulse Bench] Target={args.url} | Model={args.model} | Slots={levels} | ParallelReq={args.parallel_requests} | PrefixRepeat={args.prefix_repeat}")
 
     suite = await run_benchmark_suite(
         client,
@@ -40,6 +42,8 @@ async def _main() -> int:
             model=args.model,
             concurrency_levels=levels,
             max_tokens=args.max_tokens,
+            parallel_requests=args.parallel_requests,
+            prefix_repeat=args.prefix_repeat,
             demo_mode=args.demo,
         ),
     )

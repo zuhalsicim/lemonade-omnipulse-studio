@@ -101,8 +101,13 @@ async def api_model_action(
             detail=f"Lemonade Server not reachable at {cli.base_url}. Start lemond / lemonade-server first.",
         )
     try:
-        extra = {"ctx_size": req.ctx_size} if action == "load" and req.ctx_size else None
-        return await cli.model_action(action, req.model_name, extra=extra)
+        extra: dict[str, Any] = {}
+        if action == "load":
+            if req.ctx_size is not None:
+                extra["ctx_size"] = req.ctx_size
+            if req.parallel_requests is not None:
+                extra["parallel_requests"] = req.parallel_requests
+        return await cli.model_action(action, req.model_name, extra=extra or None)
     except httpx.HTTPStatusError as exc:
         raise HTTPException(status_code=exc.response.status_code, detail=exc.response.text) from exc
 

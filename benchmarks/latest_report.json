@@ -1,8 +1,10 @@
 {
   "mode": "live",
-  "timestamp_utc": "2026-12-26 11:17:58 UTC",
+  "timestamp_utc": "2026-12-29 10:10:12 UTC",
   "lemonade_version": "2026.52.0",
   "model": "Qwen3-0.6B-GGUF",
+  "parallel_requests_configured": 8,
+  "parallel_verified": true,
   "hardware_summary": {
     "OS Version": "Windows 11 Enterprise 6.3 (Build 26300)",
     "Physical Memory": "32.00 GB",
@@ -55,10 +57,10 @@
       ]
     },
     "model_storage": {
-      "free_bytes": 437276102656,
+      "free_bytes": 373774708736,
       "path": "C:\\Users\\7600X PC\\.cache\\huggingface\\hub",
       "total_bytes": 1023072530432,
-      "used_bytes": 585796427776
+      "used_bytes": 649297821696
     },
     "no_fetch_executables": false,
     "recipes": {
@@ -2872,46 +2874,54 @@
   "levels": [
     {
       "concurrency": 1,
-      "wall_time_ms": 253.7,
-      "aggregate_tok_s": 378.4,
-      "mean_slot_tok_s": 401.17,
+      "wall_time_ms": 287.85,
+      "aggregate_tok_s": 333.51,
+      "mean_slot_tok_s": 348.96,
       "speedup_vs_1": 1.0,
       "cold_kv_hit_pct": 0.0,
       "warm_kv_hit_pct": 98.72,
-      "distinct_slots": 1
+      "distinct_slots": 1,
+      "prompt_tokens": 78,
+      "capacity_tokens": 5120
     },
     {
       "concurrency": 2,
-      "wall_time_ms": 448.98,
-      "aggregate_tok_s": 427.64,
-      "mean_slot_tok_s": 445.06,
-      "speedup_vs_1": 1.13,
+      "wall_time_ms": 267.77,
+      "aggregate_tok_s": 717.03,
+      "mean_slot_tok_s": 376.17,
+      "speedup_vs_1": 2.15,
       "cold_kv_hit_pct": 82.03,
       "warm_kv_hit_pct": 98.69,
-      "distinct_slots": 1
+      "distinct_slots": 2,
+      "prompt_tokens": 78,
+      "capacity_tokens": 5120
     },
     {
       "concurrency": 4,
-      "wall_time_ms": 904.42,
-      "aggregate_tok_s": 424.58,
-      "mean_slot_tok_s": 442.34,
-      "speedup_vs_1": 1.12,
+      "wall_time_ms": 391.2,
+      "aggregate_tok_s": 981.6,
+      "mean_slot_tok_s": 259.31,
+      "speedup_vs_1": 2.94,
       "cold_kv_hit_pct": 80.97,
       "warm_kv_hit_pct": 98.7,
-      "distinct_slots": 1
+      "distinct_slots": 4,
+      "prompt_tokens": 79,
+      "capacity_tokens": 5120
     },
     {
       "concurrency": 8,
-      "wall_time_ms": 2023.55,
-      "aggregate_tok_s": 379.53,
-      "mean_slot_tok_s": 401.83,
-      "speedup_vs_1": 1.0,
+      "wall_time_ms": 1020.99,
+      "aggregate_tok_s": 752.21,
+      "mean_slot_tok_s": 143.83,
+      "speedup_vs_1": 2.26,
       "cold_kv_hit_pct": 80.89,
-      "warm_kv_hit_pct": 91.27,
-      "distinct_slots": 1
+      "warm_kv_hit_pct": 98.72,
+      "distinct_slots": 8,
+      "prompt_tokens": 83,
+      "capacity_tokens": 5120
     }
   ],
-  "markdown_report": "# Lemonade v2026.52.0 Parallel Slot & KV-Cache Benchmark Report\n\n- **Generated (UTC)**: `2026-12-26 11:17:58 UTC`\n- **Execution Mode**: `LIVE`\n- **Model Tested**: `Qwen3-0.6B-GGUF`\n- **CPU**: `AMD Ryzen 5 7600X 6-Core Processor (6 cores, 12 logical processors)`\n- **Primary GPU**: `AMD Radeon RX 6950 XT`\n- **Physical RAM**: `32.00 GB`\n\n## Concurrency Scaling & `x_lemonade_context` KV-Cache Telemetry\n\n| Parallel Slots | Wall Time (ms) | Aggregate tok/s | Mean Slot tok/s | Scaling vs 1-Slot | Cold KV Hit % | Warm KV Hit % | Distinct `slot_id`s |\n|---:|---:|---:|---:|---:|---:|---:|---:|\n| 1 | 253.7 | **378.40** | 401.17 | 1.00x | 0.0% | **98.7%** | 1 |\n| 2 | 449.0 | **427.64** | 445.06 | 1.13x | 82.0% | **98.7%** | 1 |\n| 4 | 904.4 | **424.58** | 442.34 | 1.12x | 81.0% | **98.7%** | 1 |\n| 8 | 2023.5 | **379.53** | 401.83 | 1.00x | 80.9% | **91.3%** | 1 |\n\n## Key Findings\n- Peak aggregate decode throughput reached **427.64 tok/s** at **2 concurrent slots** (**1.13x** over single-slot baseline).\n- Warm shared-prefix execution achieved up to **98.7%** prompt KV-cache reuse verified directly from Lemonade `v2026.52.0`'s `x_lemonade_context.cached_prompt_tokens`.\n- Reproducible via `python backend/bench_cli.py --model Qwen3-0.6B-GGUF`.\n",
+  "markdown_report": "# Lemonade v2026.52.0 Parallel Slot & KV-Cache Benchmark Report\n\n- **Generated (UTC)**: `2026-12-29 10:10:12 UTC`\n- **Execution Mode**: `LIVE`\n- **Model Tested**: `Qwen3-0.6B-GGUF`\n- **Parallel Load Config**: `parallel.requests=8` (`parallel.verified=True`)\n- **CPU**: `AMD Ryzen 5 7600X 6-Core Processor (6 cores, 12 logical processors)`\n- **Primary GPU**: `AMD Radeon RX 6950 XT`\n- **Physical RAM**: `32.00 GB`\n\n## Concurrency Scaling & `x_lemonade_context` KV-Cache Telemetry\n\n| Parallel Slots | Wall Time (ms) | Aggregate tok/s | Mean Slot tok/s | Scaling vs 1-Slot | Cold KV Hit % | Warm KV Hit % | Distinct `slot_id`s |\n|---:|---:|---:|---:|---:|---:|---:|---:|\n| 1 | 287.9 | **333.51** | 348.96 | 1.00x | 0.0% | **98.7%** | 1 |\n| 2 | 267.8 | **717.03** | 376.17 | 2.15x | 82.0% | **98.7%** | 2 |\n| 4 | 391.2 | **981.60** | 259.31 | 2.94x | 81.0% | **98.7%** | 4 |\n| 8 | 1021.0 | **752.21** | 143.83 | 2.26x | 80.9% | **98.7%** | 8 |\n\n## Key Findings\n- Peak aggregate decode throughput reached **981.60 tok/s** at **4 concurrent slots** (**2.94x** over single-slot baseline).\n- Warm shared-prefix execution achieved up to **98.7%** prompt KV-cache reuse verified directly from Lemonade `v2026.52.0`'s `x_lemonade_context.cached_prompt_tokens`.\n- Reproducible via `python backend/bench_cli.py --model Qwen3-0.6B-GGUF --parallel-requests 8`.\n",
   "reasoning_sweep": {
     "mode": "live",
     "model": "Qwen3-0.6B-GGUF",
@@ -2919,19 +2929,19 @@
     "items": [
       {
         "effort": "off",
-        "latency_ms": 623.85,
+        "latency_ms": 725.61,
         "tokens_generated": 256,
-        "tokens_per_second": 432.19,
+        "tokens_per_second": 400.22,
         "reasoning_chars": 0,
-        "answer_chars": 661,
-        "preview": "To design an **optimal KV-cache eviction policy** for an **8-slot local LLM server** running on an **AMD Radeon RX 6950 XT** with **16GB VRAM**, we need to consider the following factors:\n\n### 1. **Memory Constraints**\n- **VRAM**: 16GB\n- **Slots**: 8\n- **Total VRAM**: 16GB\n- **Each slot can hold 2KB (since 8 slots * 2KB/slot = 16KB)**\n\n### 2. **Memory Usage for KV Cache**\n- **KV Cache**: Typically holds **2KB** (sinc",
+        "answer_chars": 738,
+        "preview": "To design an **optimal KV-cache eviction policy** for an **8-slot local LLM server** running on a **16GB VRAM AMD Radeon RX 6950 XT**, we need to consider the following factors:\n\n---\n\n### **1. System Overview**\n- **VRAM**: 16GB\n- **Slots**: 8\n- **GPU**: AMD Radeon RX 6950 XT\n- **CPU**: Typically 8 cores (8x8 = 64)\n- **Memory Type**: FP16 (Floating Point 16-bit)\n- **Memory Architecture**: 8x8 = 64 bits\n\n---\n\n### **2. ",
         "x_lemonade_context": {
-          "slot_id": 0,
+          "slot_id": 3,
           "last_prompt_tokens": 67,
           "evaluated_prompt_tokens": 66,
           "cached_prompt_tokens": 1,
           "uncached_prompt_tokens": 66,
-          "capacity_tokens": 40960,
+          "capacity_tokens": 5120,
           "retained_context_tokens": 322
         },
         "status": "ok",
@@ -2939,19 +2949,19 @@
       },
       {
         "effort": "low",
-        "latency_ms": 708.79,
+        "latency_ms": 688.67,
         "tokens_generated": 256,
-        "tokens_per_second": 383.66,
-        "reasoning_chars": 971,
+        "tokens_per_second": 407.23,
+        "reasoning_chars": 988,
         "answer_chars": 0,
         "preview": "",
         "x_lemonade_context": {
           "slot_id": 0,
           "last_prompt_tokens": 59,
-          "evaluated_prompt_tokens": 56,
-          "cached_prompt_tokens": 3,
-          "uncached_prompt_tokens": 56,
-          "capacity_tokens": 40960,
+          "evaluated_prompt_tokens": 58,
+          "cached_prompt_tokens": 1,
+          "uncached_prompt_tokens": 58,
+          "capacity_tokens": 5120,
           "retained_context_tokens": 314
         },
         "status": "ok",
@@ -2959,10 +2969,10 @@
       },
       {
         "effort": "medium",
-        "latency_ms": 707.74,
+        "latency_ms": 627.56,
         "tokens_generated": 256,
-        "tokens_per_second": 370.87,
-        "reasoning_chars": 978,
+        "tokens_per_second": 419.94,
+        "reasoning_chars": 986,
         "answer_chars": 0,
         "preview": "",
         "x_lemonade_context": {
@@ -2971,7 +2981,7 @@
           "evaluated_prompt_tokens": 1,
           "cached_prompt_tokens": 58,
           "uncached_prompt_tokens": 1,
-          "capacity_tokens": 40960,
+          "capacity_tokens": 5120,
           "retained_context_tokens": 314
         },
         "status": "ok",
@@ -2979,10 +2989,10 @@
       },
       {
         "effort": "high",
-        "latency_ms": 609.22,
+        "latency_ms": 602.16,
         "tokens_generated": 256,
-        "tokens_per_second": 432.14,
-        "reasoning_chars": 1018,
+        "tokens_per_second": 441.04,
+        "reasoning_chars": 909,
         "answer_chars": 0,
         "preview": "",
         "x_lemonade_context": {
@@ -2991,7 +3001,7 @@
           "evaluated_prompt_tokens": 1,
           "cached_prompt_tokens": 58,
           "uncached_prompt_tokens": 1,
-          "capacity_tokens": 40960,
+          "capacity_tokens": 5120,
           "retained_context_tokens": 314
         },
         "status": "ok",

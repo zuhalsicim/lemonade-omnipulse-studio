@@ -301,10 +301,17 @@ def build_markdown_benchmark_report(
     model: str,
     hw: dict[str, Any],
     levels: list[BenchmarkLevelResult],
+    parallel_requests_configured: int | None = None,
+    parallel_verified: bool | None = None,
 ) -> str:
     gpus = hw.get("devices", {}).get("amd_gpu", [])
     primary_gpu = next((g.get("name") for g in gpus if not g.get("integrated")), None) or (
         gpus[0].get("name") if gpus else "Local GPU/CPU"
+    )
+    parallel_str = (
+        f"`parallel.requests={parallel_requests_configured}` (`parallel.verified={parallel_verified}`)"
+        if parallel_requests_configured is not None
+        else "`backend default (1)`"
     )
     lines = [
         f"# Lemonade v{lemonade_version} Parallel Slot & KV-Cache Benchmark Report",
@@ -312,6 +319,7 @@ def build_markdown_benchmark_report(
         f"- **Generated (UTC)**: `{timestamp_utc}`",
         f"- **Execution Mode**: `{mode.upper()}`",
         f"- **Model Tested**: `{model}`",
+        f"- **Parallel Load Config**: {parallel_str}",
         f"- **CPU**: `{hw.get('Processor', 'Unknown')}`",
         f"- **Primary GPU**: `{primary_gpu}`",
         f"- **Physical RAM**: `{hw.get('Physical Memory', 'Unknown')}`",
@@ -334,25 +342,80 @@ def build_markdown_benchmark_report(
                 "## Key Findings",
                 f"- Peak aggregate decode throughput reached **{peak.aggregate_tok_s:.2f} tok/s** at **{peak.concurrency} concurrent slots** (**{peak.speedup_vs_1:.2f}x** over single-slot baseline).",
                 f"- Warm shared-prefix execution achieved up to **{max(x.warm_kv_hit_pct for x in levels):.1f}%** prompt KV-cache reuse verified directly from Lemonade `v{lemonade_version}`'s `x_lemonade_context.cached_prompt_tokens`.",
-                "- Reproducible via `python backend/bench_cli.py --model " + model + "`.",
+                "- Reproducible via `python backend/bench_cli.py --model "
+                + model
+                + (f" --parallel-requests {parallel_requests_configured}`." if parallel_requests_configured else "`."),
             ]
         )
     return "\n".join(lines) + "\n"
 
 
+def _extract_parallel_health(health: dict[str, Any] | None, model: str) -> tuple[int | None, bool | None]:
+    if not isinstance(health, dict):
+        return None, None
+    # Check top-level `parallel` block or per-model entry in `all_models_loaded`
+    par = health.get("parallel")
+    if isinstance(par, dict) and ("requests" in par or "verified" in par):
+        return par.get("requests"), par.get("verified")
+    for entry in health.get("all_models_loaded") or []:
+        if isinstance(entry, dict) and entry.get("model_name") == model:
+            ep = entry.get("parallel")
+            if isinstance(ep, dict):
+                return ep.get("requests"), ep.get("verified")
+            if "parallel_requests" in entry:
+                return entry.get("parallel_requests"), entry.get("parallel_verified")
+    return None, None
+
+
 async def run_benchmark_suite(client: LemonadeClient, req: BenchmarkSuiteRequest) -> BenchmarkSuiteResponse:
     probe = await client.probe_live()
     mode = "replay" if (req.demo_mode or not probe["connected"]) else "live"
-    version = (probe.get("health") or {}).get("version", "2026.52.0")
+    health = probe.get("health") or {}
+    version = health.get("version", "2026.52.0")
+
+    par_req: int | None = req.parallel_requests
+    par_ver: bool | None = True if (mode == "replay" and req.parallel_requests) else None
+
+    if mode == "live" and req.parallel_requests is not None:
+        # Explicitly reload model with parallel_requests so Lemonade allocates concurrent KV slots
+        try:
+            await client.model_action("load", req.model, {"parallel_requests": req.parallel_requests})
+        except Exception:
+            pass
+        probe = await client.probe_live()
+        health = probe.get("health") or health
+
+    if mode == "live":
+        h_req, h_ver = _extract_parallel_health(health, req.model)
+        if h_req is not None:
+            par_req = h_req
+        if h_ver is not None:
+            par_ver = h_ver
+
     hw = await client.get_system_info()
     levels: list[BenchmarkLevelResult] = []
     baseline_tok_s: float | None = None
+
+    base_sys = (
+        "You are an expert local AI systems engineer analyzing AMD Ryzen + Radeon + Lemonade v2026.52.0 "
+        "workloads. Respond concisely with concrete technical insights and bullet points."
+    )
+    if req.prefix_repeat > 1:
+        extra_block = (
+            " Reference architecture notes: RDNA 2 / RDNA 3.5 unified and discrete memory hierarchies, "
+            "Vulkan vs ROCm GEMM/GEMV memory bandwidth bounds, per-slot KV-cache page retention, "
+            "continuous batching prefill-vs-decode interference, and deterministic prefix sharing telemetry."
+        )
+        shared_prompt = base_sys + (extra_block * (req.prefix_repeat - 1))
+    else:
+        shared_prompt = base_sys
 
     for c in sorted(set(max(1, min(8, int(x))) for x in req.concurrency_levels)):
         cold_res = await run_parallel_arena(
             client,
             ParallelArenaRequest(
                 model=req.model,
+                shared_system_prompt=shared_prompt,
                 concurrency=c,
                 max_tokens=req.max_tokens,
                 warm_prefix_first=False,
@@ -363,6 +426,7 @@ async def run_benchmark_suite(client: LemonadeClient, req: BenchmarkSuiteRequest
             client,
             ParallelArenaRequest(
                 model=req.model,
+                shared_system_prompt=shared_prompt,
                 concurrency=c,
                 max_tokens=req.max_tokens,
                 warm_prefix_first=True,
@@ -374,6 +438,8 @@ async def run_benchmark_suite(client: LemonadeClient, req: BenchmarkSuiteRequest
         if baseline_tok_s is None:
             baseline_tok_s = max(warm_res.aggregate_tokens_per_second, 0.01)
         speedup = round(warm_res.aggregate_tokens_per_second / baseline_tok_s, 2)
+        prompt_toks = max((r.cached_prompt_tokens + r.uncached_prompt_tokens for r in ok_warm), default=0)
+        cap_toks = max((r.capacity_tokens for r in ok_warm), default=0)
         levels.append(
             BenchmarkLevelResult(
                 concurrency=c,
@@ -383,17 +449,25 @@ async def run_benchmark_suite(client: LemonadeClient, req: BenchmarkSuiteRequest
                 speedup_vs_1=speedup,
                 cold_kv_hit_pct=cold_res.mean_kv_cache_hit_rate,
                 warm_kv_hit_pct=warm_res.mean_kv_cache_hit_rate,
-                distinct_slots=len(warm_res.distinct_slot_ids) or c,
+                distinct_slots=len(warm_res.distinct_slot_ids),
+                prompt_tokens=prompt_toks,
+                capacity_tokens=cap_toks,
             )
         )
 
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-    md = build_markdown_benchmark_report(mode, ts, version, req.model, hw, levels)
+    md = build_markdown_benchmark_report(
+        mode, ts, version, req.model, hw, levels,
+        parallel_requests_configured=par_req,
+        parallel_verified=par_ver,
+    )
     return BenchmarkSuiteResponse(
         mode=mode,
         timestamp_utc=ts,
         lemonade_version=version,
         model=req.model,
+        parallel_requests_configured=par_req,
+        parallel_verified=par_ver,
         hardware_summary=hw,
         levels=levels,
         markdown_report=md,

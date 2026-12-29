@@ -22,17 +22,18 @@ When targeting `LMX-Omni-5.5B-Lite`, Lemonade prepends its built-in Omni system 
 
 ## 3. Real Measured Results on AMD Ryzen 5 7600X + Radeon RX 6950 XT
 
-Running `python backend/bench_cli.py --model Qwen3-0.6B-GGUF --slots 1,2,4,8 --max-tokens 96 --reasoning-sweep` live against **Lemonade Server `v2026.52.0`** (`llamacpp` Vulkan backend on our 16 GB AMD Radeon RX 6950 XT) produced two actionable engineering insights:
+Running `python backend/bench_cli.py --model Qwen3-0.6B-GGUF --slots 1,2,4,8 --parallel-requests 8 --max-tokens 96 --reasoning-sweep` live against **Lemonade Server `v2026.52.0`** (`llamacpp` Vulkan backend on our 16 GB AMD Radeon RX 6950 XT, verified via `/v1/health` with `parallel.requests=8`, `parallel.verified=true`, `--no-kv-unified`, and `5,120` context tokens per slot = `40,960` total) produced three actionable engineering insights:
 
-| Concurrent Requests | Wall Time (ms) | Aggregate tok/s | Cold KV Hit % | Warm KV Hit % |
-|---:|---:|---:|---:|---:|
-| 1 | 253.7 | **378.40** | 0.0% | **98.7%** |
-| 2 | 449.0 | **427.64** (1.13x) | 82.0% | **98.7%** |
-| 4 | 904.4 | **424.58** (1.12x) | 81.0% | **98.7%** |
-| 8 | 2023.5 | **379.53** (1.00x) | 80.9% | **91.3%** |
+| Concurrent Requests | Wall Time (ms) | Aggregate tok/s | Scaling vs 1-Slot | Cold KV Hit % | Warm KV Hit % | Distinct `slot_id`s |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 287.9 | **333.51** | 1.00x | 0.0% | **98.7%** | 1 |
+| 2 | 267.8 | **717.03** | **2.15x** | 82.0% | **98.7%** | 2 |
+| 4 | 391.2 | **981.60** | **2.94x** | 81.0% | **98.7%** | 4 |
+| 8 | 1021.0 | **752.21** | **2.26x** | 80.9% | **98.7%** | 8 |
 
-1. **98.7% Prefix Cache Reuse Verified**: Priming the shared system prompt lifted `x_lemonade_context.cached_prompt_tokens` from **0.0%** to **98.7%**, peaking at **427.64 tok/s** aggregate throughput!
-2. **Thinking-Budget Trap Exposed by `reasoning_effort` Sweep**: Under a 256-token output cap, `enable_thinking: false` delivered **432.19 tok/s** with **661 characters of final answer**, whereas `low/medium/high` consumed 971–1,018 characters inside `reasoning_content` before emitting final answer tokens. OmniPulse Studio surfaces this trade-off visually so local AI developers tune budgets accurately.
+1. **Explicit `--parallel-requests 8` Unlocks 2.94x Scaling (427 → 981.60 tok/s!)**: By default, Lemonade `v2026.52.0` loads models with `parallel_requests=1` (queuing concurrent requests onto a single slot at ~379–427 tok/s and dipping warm KV reuse to 91.3% at 8 concurrent requests). Reloading with `parallel_requests=8` via `/v1/load` allocates 8 dedicated `--no-kv-unified` slots, pushing peak aggregate throughput to **981.60 tok/s at 4 slots (2.94x)** and **752.21 tok/s at 8 slots (2.26x)** while keeping warm KV hit rate locked at **98.7%** across all 8 distinct slots.
+2. **Long Shared-Prefix Stress Test (`--prefix-repeat 16`, ~968 prompt tokens/slot)**: Across 8 concurrent slots (`benchmarks/long_prefix_report.md`), warm KV reuse reached **99.5%** at **507.44 tok/s (1.70x)** with zero slot eviction inside the 5,120-token per-slot capacity window.
+3. **Thinking-Budget Trap Exposed by `reasoning_effort` Sweep**: Under a 256-token output cap, `enable_thinking: false` delivered **400.22 tok/s** with **738 characters of final answer**, whereas `low/medium/high` consumed 909–988 characters inside `reasoning_content` before emitting final answer tokens. OmniPulse Studio surfaces this trade-off visually so local AI developers tune budgets accurately.
 
 ## 4. Why Strix Halo (Ryzen AI Max+ 395) Is the Next Frontier
 

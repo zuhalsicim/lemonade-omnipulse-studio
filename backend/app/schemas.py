@@ -167,6 +167,8 @@ class BenchmarkSuiteRequest(BaseModel):
     model: str = "Qwen3-0.6B-GGUF"
     concurrency_levels: list[int] = Field(default_factory=lambda: [1, 2, 4, 8])
     max_tokens: int = 128
+    parallel_requests: int | None = Field(default=None, ge=1, le=8)
+    prefix_repeat: int = Field(default=1, ge=1, le=64)
     demo_mode: bool = False
 
 
@@ -179,6 +181,8 @@ class BenchmarkLevelResult(BaseModel):
     cold_kv_hit_pct: float
     warm_kv_hit_pct: float
     distinct_slots: int
+    prompt_tokens: int = 0
+    capacity_tokens: int = 0
 
 
 class BenchmarkSuiteResponse(BaseModel):
@@ -186,6 +190,8 @@ class BenchmarkSuiteResponse(BaseModel):
     timestamp_utc: str
     lemonade_version: str
     model: str
+    parallel_requests_configured: int | None = None
+    parallel_verified: bool | None = None
     hardware_summary: dict[str, Any]
     levels: list[BenchmarkLevelResult]
     markdown_report: str
@@ -194,6 +200,7 @@ class BenchmarkSuiteResponse(BaseModel):
 class ModelActionRequest(BaseModel):
     model_name: str
     ctx_size: int | None = None
+    parallel_requests: int | None = Field(default=None, ge=1, le=8)
 
 
 class ImageGenRequest(BaseModel):

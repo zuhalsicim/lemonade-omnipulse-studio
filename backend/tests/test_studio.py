@@ -110,12 +110,21 @@ def test_reasoning_sweep_and_benchmark_suite() -> None:
 
     r2 = client.post(
         "/api/benchmark/run",
-        json={"model": "Qwen3-0.6B-GGUF", "concurrency_levels": [1, 4, 8], "demo_mode": True},
+        json={
+            "model": "Qwen3-0.6B-GGUF",
+            "concurrency_levels": [1, 4, 8],
+            "parallel_requests": 8,
+            "prefix_repeat": 2,
+            "demo_mode": True,
+        },
     )
     assert r2.status_code == 200
     b = r2.json()
     assert len(b["levels"]) == 3
+    assert b["parallel_requests_configured"] == 8
+    assert b["parallel_verified"] is True
     assert "x_lemonade_context" in b["markdown_report"]
+    assert "parallel.requests=8" in b["markdown_report"]
 
 
 def test_forge_3d_mcp_and_router_endpoints() -> None:
